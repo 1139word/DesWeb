@@ -6,8 +6,8 @@ import { icons } from '@/data/icons'
 
 const topics = ['Cara memasang dan memakai extension', 'Kendala hasil terjemahan', 'Saran fitur baru']
 
-// Ganti dengan email kontak yang benar sebelum website dikumpulkan.
-const CONTACT_EMAIL = '[email kontak]'
+// Email kontak yang ditampilkan di halaman ini
+const CONTACT_EMAIL = '11241039@student.itk.ac.id'
 </script>
 
 <template>

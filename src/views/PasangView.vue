@@ -7,9 +7,10 @@ import CheckList from '@/components/CheckList.vue'
 import { icons } from '@/data/icons'
 import { FREE_CREDITS } from '@/data/produk'
 
-// Isi dengan link Chrome Web Store setelah extension lolos peninjauan.
-// Selama masih kosong, tombol tampil nonaktif dengan tulisan "segera tersedia".
-const CHROME_STORE_URL = ''
+// Sementara mengarah ke halaman awal Chrome Web Store, karena extension masih ditinjau Google.
+// Setelah lolos peninjauan, ganti dengan link halaman extension.
+// (Kalau dikosongkan, tombol tampil nonaktif dengan tulisan "segera tersedia".)
+const CHROME_STORE_URL = 'https://chromewebstore.google.com/'
 
 const requirements = [
   'Google Chrome versi komputer (desktop)',
