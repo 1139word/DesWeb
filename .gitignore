@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # Gambar manga berhak cipta, tidak diunggah ke GitHub
 public/komik/
+
+# Konfigurasi lokal Claude Code (preview), tidak perlu di-push
+.claude/
