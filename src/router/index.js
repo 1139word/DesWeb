@@ -9,6 +9,7 @@ import MasukView from '../views/MasukView.vue'
 import AkunView from '../views/AkunView.vue'
 import KebijakanPrivasiView from '../views/KebijakanPrivasiView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
+import { useAuth } from '../composables/useAuth'
 
 const routes = [
   { path: '/', name: 'beranda', component: BerandaView },
@@ -18,7 +19,8 @@ const routes = [
   { path: '/kontak', name: 'kontak', component: KontakView },
   { path: '/pasang', name: 'pasang', component: PasangView },
   { path: '/masuk', name: 'masuk', component: MasukView },
-  { path: '/akun', name: 'akun', component: AkunView },
+  // meta.requiresAuth: tanda bahwa halaman ini hanya untuk pengguna yang sudah masuk
+  { path: '/akun', name: 'akun', component: AkunView, meta: { requiresAuth: true } },
   { path: '/kebijakan-privasi', name: 'kebijakan-privasi', component: KebijakanPrivasiView },
   // Rute "tangkap semua": harus paling akhir. Alamat apa pun yang tidak cocok di atas masuk ke sini.
   { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView }
@@ -30,6 +32,19 @@ const router = createRouter({
   // Saat pindah halaman, gulir kembali ke atas.
   scrollBehavior() {
     return { top: 0 }
+  }
+})
+
+// Navigation guard: dijalankan SEBELUM setiap perpindahan halaman.
+router.beforeEach((to) => {
+  const { isLoggedIn } = useAuth()
+  // Belum masuk tetapi membuka /akun → arahkan ke /masuk
+  if (to.meta.requiresAuth && !isLoggedIn.value) {
+    return { name: 'masuk' }
+  }
+  // Sudah masuk tetapi membuka /masuk → langsung ke /akun
+  if (to.name === 'masuk' && isLoggedIn.value) {
+    return { name: 'akun' }
   }
 })
 

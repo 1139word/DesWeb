@@ -1,7 +1,19 @@
 <script setup>
 import { ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import logo from '@/assets/logo.png'
+import AccountMenu from './AccountMenu.vue'
+import { useAuth } from '@/composables/useAuth'
+
+// Status login global: header otomatis berganti antara link "Masuk" dan menu akun.
+const { isLoggedIn, logout } = useAuth()
+const router = useRouter()
+
+// Pindah ke Beranda dulu, baru logout (lihat penjelasan di AkunView.vue)
+async function signOut() {
+  await router.push('/')
+  logout()
+}
 
 // Daftar menu disimpan sebagai array agar bisa ditampilkan dengan v-for.
 const links = [
@@ -33,7 +45,8 @@ function isActive(path) {
 
 <template>
   <header class="relative z-10 border-b border-border bg-white">
-    <div class="mx-auto flex h-16 max-w-6xl items-center gap-3 px-6 md:h-[72px] md:gap-7">
+    <!-- relative: jadi titik acuan posisi dropdown AccountMenu -->
+    <div class="relative mx-auto flex h-16 max-w-6xl items-center gap-3 px-6 md:h-[72px] md:gap-7">
       <!-- Logo + nama produk. mr-auto mendorong elemen lain ke kanan. -->
       <router-link to="/" class="mr-auto flex items-center gap-2.5 font-heading text-[15px] font-extrabold md:text-[17px]">
         <img :src="logo" alt="" width="34" height="34" class="block shrink-0">
@@ -56,7 +69,8 @@ function isActive(path) {
       </nav>
 
       <div class="flex items-center gap-3">
-        <router-link to="/masuk" class="hidden rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-dark hover:bg-primary-soft md:inline-block">
+        <AccountMenu v-if="isLoggedIn" />
+        <router-link v-else to="/masuk" class="hidden rounded-lg px-3 py-2.5 text-sm font-semibold text-primary-dark hover:bg-primary-soft md:inline-block">
           Masuk
         </router-link>
 
@@ -94,7 +108,11 @@ function isActive(path) {
       >
         {{ link.label }}
       </router-link>
-      <router-link to="/masuk" class="flex min-h-12 items-center rounded-lg px-3 text-base font-medium">Masuk</router-link>
+      <template v-if="isLoggedIn">
+        <router-link to="/akun" class="flex min-h-12 items-center rounded-lg px-3 text-base" :class="isActive('/akun') ? 'bg-primary-soft font-semibold text-primary-dark' : 'font-medium'">Akun saya</router-link>
+        <button type="button" class="flex min-h-12 cursor-pointer items-center rounded-lg px-3 text-left text-base font-medium" @click="signOut">Keluar</button>
+      </template>
+      <router-link v-else to="/masuk" class="flex min-h-12 items-center rounded-lg px-3 text-base font-medium">Masuk</router-link>
       <router-link to="/pasang" class="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary-dark">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
         Pasang extension
