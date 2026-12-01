@@ -5,7 +5,8 @@ defineProps({
   icon: { type: Array, required: true },
   title: { type: String, required: true },
   desc: { type: String, required: true },
-  hover: { type: Boolean, default: false } // bayangan saat kursor di atas kartu
+  hover: { type: Boolean, default: false }, // bayangan saat kursor di atas kartu
+  tag: { type: String, default: 'h3' } // tingkat judul kartu, menyesuaikan struktur halaman
 })
 </script>
 
@@ -17,7 +18,7 @@ defineProps({
     <div class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
       <AppIcon :paths="icon" />
     </div>
-    <h3 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">{{ title }}</h3>
-    <p class="text-muted">{{ desc }}</p>
+    <component :is="tag" class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">{{ title }}</component>
+    <p class="grow text-muted">{{ desc }}</p>
   </div>
 </template>
