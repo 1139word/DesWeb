@@ -1,11 +1,7 @@
 <script setup>
-import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import KomikPanel from './KomikPanel.vue'
 import { komik } from '@/data/komik'
-
-// defineEmits: komponen ini bisa "mengabari" induknya. Di sini dipakai untuk
-// memberi tahu langkah ke berapa yang sedang berlangsung (1 sampai 4).
-const emit = defineEmits(['step'])
 
 // ---- State (ref) ----
 const hovering = ref(false) // kursor sedang di atas gambar?
@@ -18,14 +14,6 @@ let timer = null // id setTimeout, disimpan agar bisa dibatalkan
 const showButton = computed(() => hovering.value && phase.value === 'idle')
 const showTranslated = computed(() => phase.value === 'done' && !showOriginal.value)
 const toggleLabel = computed(() => (showOriginal.value ? 'Tampilkan terjemahan' : 'Tampilkan asli'))
-const currentStep = computed(() => {
-  if (phase.value === 'done') return 4
-  if (phase.value === 'loading') return 3
-  return hovering.value ? 2 : 1
-})
-
-// Setiap currentStep berubah, kirim ke induk. immediate: kirim juga saat pertama dimuat.
-watch(currentStep, (step) => emit('step', step), { immediate: true })
 
 // ---- Event handler ----
 function onEnter() {

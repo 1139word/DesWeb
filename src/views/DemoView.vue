@@ -1,5 +1,4 @@
 <script setup>
-import { ref } from 'vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import DemoTranslate from '@/components/DemoTranslate.vue'
 import KomikCredit from '@/components/KomikCredit.vue'
@@ -10,13 +9,10 @@ const steps = [
   { title: 'Tekan tombol 文A', desc: 'Penerjemahan dimulai hanya setelah tombol dipilih.' },
   {
     title: 'Tunggu sebentar',
-    desc: 'Di extension asli, teks dibaca dengan PaddleOCR lalu diterjemahkan Gemini. Di demo ini prosesnya disimulasikan.'
+    desc: 'Di extension asli, teks dibaca dengan OCR lalu diterjemahkan AI. Di demo ini prosesnya disimulasikan.'
   },
   { title: 'Lihat hasilnya', desc: 'Terjemahan tampil di balon kata. Tekan "Tampilkan asli" untuk membandingkan.' }
 ]
-
-// Diisi oleh event @step dari DemoTranslate, untuk menyorot langkah yang sedang berlangsung.
-const activeStep = ref(1)
 </script>
 
 <template>
@@ -31,8 +27,7 @@ const activeStep = ref(1)
 
       <div class="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
         <div class="flex flex-col items-center gap-4">
-          <!-- $event berisi nilai yang dikirim emit('step', ...) -->
-          <DemoTranslate @step="activeStep = $event" />
+          <DemoTranslate />
           <div class="max-w-[440px]"><KomikCredit /></div>
         </div>
 
@@ -43,9 +38,7 @@ const activeStep = ref(1)
               <li
                 v-for="(step, index) in steps"
                 :key="step.title"
-                class="flex items-start gap-3.5 rounded-xl border p-3.5 transition-colors"
-                :class="activeStep === index + 1 ? 'border-primary bg-primary-soft' : 'border-transparent'"
-                :aria-current="activeStep === index + 1 ? 'step' : undefined"
+                class="flex items-start gap-3.5 p-3.5"
               >
                 <span class="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-primary font-heading text-sm font-bold text-white">
                   {{ index + 1 }}

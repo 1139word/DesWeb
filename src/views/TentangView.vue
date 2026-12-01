@@ -20,7 +20,7 @@ const technologies = [
   },
   {
     icon: icons.scan,
-    title: 'OCR (RapidOCR)',
+    title: 'OCR',
     desc: 'Mendeteksi dan mengenali teks di dalam gambar, untuk 12 bahasa asal.'
   },
   {
