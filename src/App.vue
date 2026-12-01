@@ -1,10 +1,16 @@
-<template>
-  <nav class="flex justify-center gap-6 py-4 border-b border-gray-200">
-    <router-link to="/" class="font-semibold hover:text-blue-600" exact-active-class="text-blue-600">Beranda</router-link>
-    <router-link to="/fitur" class="font-semibold hover:text-blue-600" exact-active-class="text-blue-600">Fitur</router-link>
-    <router-link to="/demo" class="font-semibold hover:text-blue-600" exact-active-class="text-blue-600">Demo</router-link>
-    <router-link to="/kontak" class="font-semibold hover:text-blue-600" exact-active-class="text-blue-600">Kontak</router-link>
-  </nav>
+<script setup>
+import AppHeader from './components/AppHeader.vue'
+import AppFooter from './components/AppFooter.vue'
+</script>
 
-  <router-view />
+<template>
+  <!-- flex-col + min-h-screen + flex-1 pada <main> membuat footer selalu
+       berada di bawah layar walaupun isi halaman pendek. -->
+  <div class="flex min-h-screen flex-col">
+    <AppHeader />
+    <main class="flex-1">
+      <router-view />
+    </main>
+    <AppFooter />
+  </div>
 </template>

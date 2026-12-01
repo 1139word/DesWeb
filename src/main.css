@@ -1,1 +1,40 @@
 @import "tailwindcss";
+
+/*
+  @theme = tempat mendaftarkan "design token" ke Tailwind v4.
+  Setiap variabel --color-xxx otomatis menjadi kelas bg-xxx, text-xxx, border-xxx, dst.
+  Setiap variabel --font-xxx menjadi kelas font-xxx.
+*/
+@theme {
+  /* Warna dari rancangan */
+  --color-primary: #0a6fc2;
+  --color-primary-dark: #0a5a9e;
+  --color-primary-soft: #e3f0fb;
+  --color-fab: #1a8cf0; /* tombol 文A */
+  --color-ink: #1a1a1f; /* warna teks utama */
+  --color-muted: #5f6370; /* teks sekunder */
+  --color-border: #d9d9dd;
+  --color-surface: #f7f7f7; /* latar section abu-abu */
+  --color-danger: #c62828;
+  --color-success: #1b7f3b;
+
+  /* Font: --font-sans adalah font bawaan Tailwind untuk seluruh halaman,
+     jadi cukup diganti ke Inter agar semua teks isi otomatis memakai Inter. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-jp: "Noto Sans JP", var(--font-sans); /* khusus huruf 文A */
+}
+
+/* Gaya dasar untuk elemen HTML polos */
+@layer base {
+  body {
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  /* Garis fokus biru saat elemen dipilih dengan tombol Tab (aksesibilitas keyboard) */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
