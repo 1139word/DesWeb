@@ -1,6 +1,5 @@
 <script setup>
-import AppIcon from './AppIcon.vue'
-import { icons } from '@/data/icons'
+import CheckList from './CheckList.vue'
 
 defineProps({
   credits: { type: Number, required: true },
@@ -24,11 +23,6 @@ const benefits = ['Credit tidak kedaluwarsa', 'Berlaku untuk semua model']
     </div>
     <span class="font-heading text-4xl font-extrabold leading-[44px]">{{ price }}</span>
     <p class="text-sm text-muted">{{ per }}</p>
-    <ul class="flex flex-col gap-4">
-      <li v-for="item in benefits" :key="item" class="flex items-start gap-2.5">
-        <span class="mt-0.5 text-primary"><AppIcon :paths="icons.check" :size="18" /></span>
-        {{ item }}
-      </li>
-    </ul>
+    <CheckList :items="benefits" class="gap-4" />
   </div>
 </template>

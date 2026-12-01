@@ -1,6 +1,7 @@
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
 import ContactForm from '@/components/ContactForm.vue'
+import CheckList from '@/components/CheckList.vue'
 import { icons } from '@/data/icons'
 
 const topics = ['Cara memasang dan memakai extension', 'Kendala hasil terjemahan', 'Saran fitur baru']
@@ -21,12 +22,7 @@ const CONTACT_EMAIL = '[email kontak]'
 
         <div class="flex flex-col gap-3.5 rounded-xl bg-surface p-6">
           <b class="text-sm font-medium">Topik yang bisa ditanyakan</b>
-          <ul class="flex flex-col gap-3.5">
-            <li v-for="topic in topics" :key="topic" class="flex items-start gap-2.5">
-              <span class="mt-0.5 text-primary"><AppIcon :paths="icons.check" :size="18" /></span>
-              {{ topic }}
-            </li>
-          </ul>
+          <CheckList :items="topics" />
         </div>
 
         <div class="flex items-center gap-3">

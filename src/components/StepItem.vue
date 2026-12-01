@@ -2,12 +2,13 @@
 defineProps({
   number: { type: Number, required: true },
   title: { type: String, required: true },
-  desc: { type: String, required: true }
+  desc: { type: String, required: true },
+  boxed: { type: Boolean, default: false } // true = tampil di dalam kartu bergaris (halaman Pasang)
 })
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
+  <div class="flex flex-col gap-3" :class="{ 'rounded-xl border border-border bg-white p-6': boxed }">
     <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary font-heading text-[15px] font-bold text-white">
       {{ number }}
     </span>
