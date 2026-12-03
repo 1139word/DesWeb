@@ -7,10 +7,9 @@ import CheckList from '@/components/CheckList.vue'
 import { icons } from '@/data/icons'
 import { FREE_CREDITS } from '@/data/produk'
 
-// Sementara mengarah ke halaman awal Chrome Web Store, karena extension masih ditinjau Google.
-// Setelah lolos peninjauan, ganti dengan link halaman extension.
+// Link halaman extension di Chrome Web Store (belum publik, hanya bisa dibuka lewat link ini).
 // (Kalau dikosongkan, tombol tampil nonaktif dengan tulisan "segera tersedia".)
-const CHROME_STORE_URL = 'https://chromewebstore.google.com/'
+const CHROME_STORE_URL = 'https://chromewebstore.google.com/detail/naljooifdkdagojnmhhgflingmkaoebi'
 
 const requirements = [
   'Google Chrome versi komputer (desktop)',

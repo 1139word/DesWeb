@@ -9,22 +9,10 @@ export const models = [
     desc: 'Model bawaan. Paling cepat untuk komik sehari-hari.'
   },
   {
-    name: 'DeepSeek V4.1 Flash',
-    provider: 'DeepSeek',
-    cost: '1 credit/gambar',
-    desc: 'Alternatif cepat dengan gaya terjemahan berbeda.'
-  },
-  {
     name: 'Gemini 3.5 Flash',
     provider: 'Google Gemini',
     cost: '1 credit/gambar',
     desc: 'Lebih memahami konteks percakapan antarbalon.'
-  },
-  {
-    name: 'Gemini 3.1 Pro',
-    provider: 'Google Gemini',
-    cost: '2 credit/gambar',
-    desc: 'Paling teliti, untuk teks yang panjang atau sulit.'
   }
 ]
 

@@ -14,8 +14,8 @@ const features = [
   },
   {
     icon: icons.translate,
-    title: 'Pilihan 4 model AI',
-    desc: 'Terjemahkan dengan Gemini atau DeepSeek. Pilih model ringan untuk cepat, atau model Pro untuk teks yang sulit.'
+    title: 'Terjemahan AI Gemini',
+    desc: 'Terjemahkan dengan model Gemini. Pilih model ringan untuk cepat, atau model yang lebih memahami konteks percakapan.'
   },
   {
     icon: icons.layers,
@@ -50,7 +50,7 @@ const features = [
   {
     icon: icons.clock,
     title: 'Credit tanpa masa berlaku',
-    desc: 'Setiap gambar memakai 1 atau 2 credit sesuai model. Sisa credit tetap tersimpan dan tidak hangus.'
+    desc: 'Setiap gambar memakai 1 credit. Sisa credit tetap tersimpan dan tidak hangus.'
   }
 ]
 </script>
@@ -84,9 +84,9 @@ const features = [
       <SectionHeading
         eyebrow="Model terjemahan"
         title="Pilih model AI sesuai kebutuhan"
-        lead="Model dipilih di popup extension. Setiap gambar yang diterjemahkan memakai credit sesuai model."
+        lead="Model dipilih di popup extension. Setiap gambar yang diterjemahkan memakai 1 credit."
       />
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div class="grid max-w-[860px] gap-6 md:grid-cols-2">
         <!-- v-bind="model" = kirim semua properti objek sebagai props sekaligus (name, provider, cost, desc) -->
         <ModelCard v-for="model in models" :key="model.name" v-bind="model" />
       </div>

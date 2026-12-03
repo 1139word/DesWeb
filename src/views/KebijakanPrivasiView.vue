@@ -56,7 +56,7 @@ const pClass = 'leading-[26px]'
         <h2 :class="h2Class">3. Gambar yang diterjemahkan</h2>
         <p :class="pClass">
           Gambar dikirim ke server kami untuk dibaca dengan OCR, hanya diproses di memori, lalu dibuang setelah hasil dikirim
-          ke extension. Teks hasil OCR dikirim ke penyedia model yang Anda pilih (Google Gemini atau DeepSeek) dan tunduk pada
+          ke extension. Teks hasil OCR dikirim ke penyedia model (Google Gemini) dan tunduk pada
           kebijakan privasi penyedia tersebut. Hasil terjemahan hanya tampil di browser Anda.
         </p>
 
@@ -70,7 +70,7 @@ const pClass = 'leading-[26px]'
         <h2 :class="h2Class">5. Berbagi data</h2>
         <p :class="pClass">
           Data hanya dibagikan sejauh diperlukan agar fitur berjalan: Google (masuk akun), Midtrans (pembayaran), serta Google
-          Gemini atau DeepSeek (terjemahan teks).
+          Gemini (terjemahan teks).
         </p>
 
         <h2 :class="h2Class">6. Menghapus data</h2>

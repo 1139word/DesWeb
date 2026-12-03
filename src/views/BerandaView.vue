@@ -35,7 +35,7 @@ const steps = [
   },
   {
     title: 'Teks dibaca dan diterjemahkan',
-    desc: 'OCR mengenali teks di balon kata, lalu model AI pilihan Anda (Gemini atau DeepSeek) menerjemahkannya sesuai konteks.'
+    desc: 'OCR mengenali teks di balon kata, lalu model AI Gemini pilihan Anda menerjemahkannya sesuai konteks.'
   },
   {
     title: 'Hasil menempel di balon',
@@ -51,8 +51,8 @@ const features = [
   },
   {
     icon: icons.translate,
-    title: 'Pilihan 4 model AI',
-    desc: 'Gemini atau DeepSeek menerjemahkan kalimat sesuai konteks percakapan, bukan kata per kata.'
+    title: 'Terjemahan AI Gemini',
+    desc: 'Model Gemini menerjemahkan kalimat sesuai konteks percakapan, bukan kata per kata.'
   },
   {
     icon: icons.layers,
@@ -180,7 +180,7 @@ const installSteps = [
       <div class="flex flex-wrap items-stretch gap-10 rounded-xl bg-primary px-6 py-8 text-white md:p-14">
         <div class="flex flex-[1_1_420px] flex-col items-start gap-4">
           <span class="inline-flex rounded-full bg-white px-2.5 py-1 text-xs font-medium text-primary-dark">
-            Segera tersedia di Chrome Web Store
+            Tersedia di Chrome Web Store
           </span>
           <h2 class="font-heading text-2xl font-bold leading-8 md:text-[32px] md:leading-10">Pasang dan mulai menerjemahkan</h2>
           <p class="text-primary-soft">

@@ -12,8 +12,6 @@ const { user, logout } = useAuth()
 const router = useRouter()
 
 const initial = computed(() => user.value.name.charAt(0).toUpperCase())
-// Gemini 3.1 Pro memakai 2 credit per gambar
-const proImages = computed(() => Math.floor(user.value.credits / 2))
 const cheapestPack = creditPacks[0]
 
 const profile = computed(() => [
@@ -53,7 +51,7 @@ async function signOut() {
             <span class="text-muted">credit</span>
           </div>
           <p class="text-sm text-muted">
-            Cukup untuk sekitar {{ user.credits }} gambar dengan model 1 credit, atau {{ proImages }} gambar dengan Gemini 3.1 Pro.
+            Cukup untuk sekitar {{ user.credits }} gambar, karena setiap gambar memakai 1 credit.
             Credit tidak kedaluwarsa.
           </p>
           <div class="flex flex-col gap-1.5 rounded-lg bg-primary-soft px-4 py-3.5 text-sm">

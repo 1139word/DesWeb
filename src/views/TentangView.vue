@@ -25,7 +25,7 @@ const technologies = [
   },
   {
     icon: icons.translate,
-    title: 'Gemini dan DeepSeek',
+    title: 'Google Gemini',
     desc: 'Model AI yang menerjemahkan teks hasil OCR ke bahasa tujuan. Pengguna memilih modelnya.'
   },
   {
