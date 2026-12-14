@@ -78,13 +78,13 @@ const installSteps = [
 <template>
   <!-- ========== BAGIAN: Hero (judul utama + gambar komik) ========== -->
   <!-- Dua kolom di desktop (lg), bertumpuk di tablet/mobile -->
-  <section class="pb-16 pt-12 md:pb-24 md:pt-[72px]">
+  <section class="pb-16 pt-12 md:pb-24 md:pt-18">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
       <div class="flex flex-col items-start gap-6">
         <span class="inline-flex rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary-dark">
           Browser extension untuk Google Chrome
         </span>
-        <h1 class="font-heading text-[32px] font-extrabold leading-10 tracking-[-0.5px] md:text-5xl md:leading-[56px]">
+        <h1 class="font-heading text-[32px] font-extrabold leading-10 tracking-[-0.5px] md:text-5xl md:leading-14">
           Baca komik berbahasa asing langsung di browser
         </h1>
         <p class="text-base text-muted md:text-lg md:leading-7">
@@ -98,17 +98,17 @@ const installSteps = [
         <p class="text-xs font-medium text-muted">10 credit gratis untuk akun baru · Untuk Google Chrome di komputer</p>
       </div>
 
-      <div class="relative w-full max-w-[420px] justify-self-center">
+      <div class="relative w-full max-w-105 justify-self-center">
         <div class="relative overflow-hidden rounded-xl border border-border bg-white shadow-[0_16px_40px_rgba(26,26,31,0.12)]">
           <KomikPanel />
           <!-- Tiruan tombol 文A (hanya hiasan; versi yang bisa diklik ada di halaman Demo) -->
           <span
-            class="absolute left-2.5 top-2.5 z-[3] grid h-10 w-10 place-items-center rounded-full bg-fab font-jp text-[13px] font-bold text-white shadow-[0_4px_12px_rgba(10,60,110,0.35)]"
+            class="absolute left-2.5 top-2.5 z-3 grid h-10 w-10 place-items-center rounded-full bg-fab font-jp text-[13px] font-bold text-white shadow-[0_4px_12px_rgba(10,60,110,0.35)]"
             aria-hidden="true"
           >文A</span>
         </div>
         <!-- Ikon kursor yang "menunjuk" tombol 文A -->
-        <svg class="absolute left-[38px] top-10 z-[4]" width="30" height="30" viewBox="0 0 24 24" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z" /></svg>
+        <svg class="absolute left-9.5 top-10 z-4" width="30" height="30" viewBox="0 0 24 24" fill="#ffffff" stroke="#1a1a1f" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6 2-2 6z" /></svg>
         <p class="mt-3 text-center text-xs font-medium text-muted">Tombol Translate muncul saat kursor berada di atas gambar.</p>
         <div class="mt-2"><KomikCredit /></div>
       </div>
@@ -162,7 +162,7 @@ const installSteps = [
           Coba sendiri di demo <AppIcon :paths="icons.arrowRight" :size="16" />
         </router-link>
       </SectionHeading>
-      <div class="mx-auto grid max-w-[760px] gap-6 md:grid-cols-2">
+      <div class="mx-auto grid max-w-190 gap-6 md:grid-cols-2">
         <div class="flex flex-col gap-3">
           <div class="overflow-hidden rounded-xl border border-border"><KomikPanel /></div>
           <div class="flex items-center justify-between">

@@ -22,7 +22,7 @@ const CONTACT_EMAIL = '11241039@student.itk.ac.id'
       <!-- ========== BAGIAN: Info kontak (judul, topik, email) ========== -->
       <div class="flex flex-col gap-5">
         <p class="text-sm font-semibold text-primary-dark">Kontak</p>
-        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-[48px]">Ada pertanyaan atau saran?</h1>
+        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-12">Ada pertanyaan atau saran?</h1>
         <p class="text-base text-muted md:text-lg md:leading-7">
           Kirim pesan lewat form ini. Kami membalas melalui email yang Anda tuliskan.
         </p>

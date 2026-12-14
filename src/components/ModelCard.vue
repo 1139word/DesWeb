@@ -19,7 +19,7 @@ defineProps({
       <span class="whitespace-nowrap rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary-dark">{{ provider }}</span>
       <b class="whitespace-nowrap text-sm font-semibold text-primary-dark">{{ cost }}</b>
     </div>
-    <h3 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">{{ name }}</h3>
+    <h3 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">{{ name }}</h3>
     <p class="text-muted">{{ desc }}</p>
   </div>
 </template>

@@ -48,7 +48,7 @@ const technologies = [
     <div class="mx-auto grid max-w-6xl items-start gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
       <div class="flex flex-col gap-5">
         <p class="text-sm font-semibold text-primary-dark">Tentang</p>
-        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-[48px]">Kenapa Image Translator dibuat</h1>
+        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-12">Kenapa Image Translator dibuat</h1>
         <p>
           Perkembangan kecerdasan buatan membuat penerjemahan tidak lagi terbatas pada teks yang diketik atau disalin. Bagi
           pembaca komik dan manga berbahasa asing, ini penting: teks yang ingin dipahami ada di dalam gambar dan tidak bisa
@@ -63,7 +63,7 @@ const technologies = [
       </div>
 
       <div class="flex flex-col gap-4 rounded-xl bg-surface p-8">
-        <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Tujuan website</h2>
+        <h2 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Tujuan website</h2>
         <CheckList :items="goals" />
       </div>
     </div>

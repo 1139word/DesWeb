@@ -62,7 +62,7 @@ watch(
       :aria-expanded="open"
       @click="toggle"
     >
-      <span class="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-primary-soft font-heading text-sm font-bold text-primary-dark" aria-hidden="true">
+      <span class="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full bg-primary-soft font-heading text-sm font-bold text-primary-dark" aria-hidden="true">
         {{ initial }}
       </span>
       <span class="hidden md:inline">{{ user.email }}</span>
@@ -75,10 +75,10 @@ watch(
       v-if="open"
       role="menu"
       aria-label="Akun"
-      class="absolute left-4 right-4 top-[60px] z-30 flex flex-col gap-3 rounded-xl border border-border bg-white p-4 shadow-[0_16px_40px_rgba(26,26,31,0.22)] md:left-auto md:right-6 md:top-[68px] md:w-[300px]"
+      class="absolute left-4 right-4 top-15 z-30 flex flex-col gap-3 rounded-xl border border-border bg-white p-4 shadow-[0_16px_40px_rgba(26,26,31,0.22)] md:left-auto md:right-6 md:top-17 md:w-75"
     >
       <div class="flex items-center gap-3">
-        <span class="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-primary-soft font-heading text-sm font-bold text-primary-dark" aria-hidden="true">
+        <span class="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full bg-primary-soft font-heading text-sm font-bold text-primary-dark" aria-hidden="true">
           {{ initial }}
         </span>
         <div class="min-w-0">

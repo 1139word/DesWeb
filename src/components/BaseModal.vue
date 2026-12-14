@@ -55,7 +55,7 @@ onBeforeUnmount(() => {
           aria-modal="true"
           :aria-labelledby="labelledby || undefined"
           tabindex="-1"
-          class="flex w-full max-w-[420px] flex-col gap-3 rounded-xl bg-white p-6 shadow-[0_16px_40px_rgba(26,26,31,0.22)] outline-none md:p-8"
+          class="flex w-full max-w-105 flex-col gap-3 rounded-xl bg-white p-6 shadow-[0_16px_40px_rgba(26,26,31,0.22)] outline-none md:p-8"
           @keydown.esc="emit('close')"
         >
           <slot />

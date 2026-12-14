@@ -39,7 +39,7 @@ const steps = [
       <!-- ========== BAGIAN: Judul + tombol Pasang di Chrome ========== -->
       <div class="flex flex-col items-start gap-5">
         <p class="text-sm font-semibold text-primary-dark">Pasang extension</p>
-        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-[48px]">Pasang Image Translator di Google Chrome</h1>
+        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-12">Pasang Image Translator di Google Chrome</h1>
         <p class="text-base text-muted md:text-lg md:leading-7">
           Extension dipasang dari Chrome Web Store dan bisa langsung dipakai setelah Anda masuk dengan akun Google. Akun baru
           mendapat {{ FREE_CREDITS }} credit gratis.
@@ -51,7 +51,7 @@ const steps = [
           :href="CHROME_STORE_URL"
           target="_blank"
           rel="noopener"
-          class="inline-flex min-h-[52px] items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-semibold text-white hover:bg-primary-dark"
+          class="inline-flex min-h-13 items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-base font-semibold text-white hover:bg-primary-dark"
         >
           <AppIcon :paths="icons.download" :size="20" />Pasang di Chrome
         </a>
@@ -59,7 +59,7 @@ const steps = [
           v-else
           type="button"
           disabled
-          class="inline-flex min-h-[52px] cursor-not-allowed items-center gap-2 rounded-lg border border-border bg-border px-6 py-3.5 text-base font-semibold text-muted"
+          class="inline-flex min-h-13 cursor-not-allowed items-center gap-2 rounded-lg border border-border bg-border px-6 py-3.5 text-base font-semibold text-muted"
         >
           <AppIcon :paths="icons.download" :size="20" />Pasang di Chrome
         </button>
@@ -70,7 +70,7 @@ const steps = [
 
       <!-- ========== BAGIAN: Yang dibutuhkan ========== -->
       <div class="flex flex-col gap-4 rounded-xl bg-surface p-8">
-        <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Yang dibutuhkan</h2>
+        <h2 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Yang dibutuhkan</h2>
         <CheckList :items="requirements" />
         <p class="text-xs font-medium text-muted">
           Dengan memasang extension, Anda menyetujui

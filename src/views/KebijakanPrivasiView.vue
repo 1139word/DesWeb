@@ -23,17 +23,17 @@ const warnings = [
 
 // Kelas yang sama untuk semua judul dan paragraf pasal, disimpan sekali agar template rapi.
 const h2Class = 'mb-2 mt-8 font-heading text-xl font-bold leading-7'
-const pClass = 'leading-[26px]'
+const pClass = 'leading-6.5'
 </script>
 
 <template>
   <section class="pb-16 pt-16 md:pb-24">
     <!-- Lebar dibatasi 820px agar baris teks panjang tetap nyaman dibaca -->
-    <div class="mx-auto max-w-[820px] px-6">
+    <div class="mx-auto max-w-205 px-6">
       <!-- ========== BAGIAN: Judul halaman ========== -->
       <div class="mb-6 flex flex-col gap-3">
         <p class="mb-2 text-sm font-semibold text-primary-dark">Informasi</p>
-        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-[48px]">Kebijakan Privasi</h1>
+        <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-12">Kebijakan Privasi</h1>
         <p class="text-muted">Berlaku sejak 24 November 2026.</p>
       </div>
 
@@ -53,7 +53,7 @@ const pClass = 'leading-[26px]'
         </p>
 
         <h2 :class="h2Class">2. Data penggunaan dan pembelian</h2>
-        <ul class="mt-2 flex list-disc flex-col gap-1.5 pl-[22px] leading-[26px]">
+        <ul class="mt-2 flex list-disc flex-col gap-1.5 pl-5.5 leading-6.5">
           <li>Saldo credit akun Anda.</li>
           <li>Sesi masuk: token sesi disimpan dalam bentuk hash beserta waktu kedaluwarsanya.</li>
           <li>
@@ -98,10 +98,10 @@ const pClass = 'leading-[26px]'
 
       <!-- ========== BAGIAN: Peringatan (kotak kuning) ========== -->
       <div class="mt-10 flex flex-col gap-3 rounded-xl border border-[#f5b301] bg-[#fff9e6] p-6">
-        <h2 class="flex items-center gap-2.5 font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">
+        <h2 class="flex items-center gap-2.5 font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">
           <span class="text-[#8a6300]"><AppIcon :paths="icons.warning" /></span>Peringatan
         </h2>
-        <ul class="flex list-disc flex-col gap-1.5 pl-[22px] text-[#3a2a00]">
+        <ul class="flex list-disc flex-col gap-1.5 pl-5.5 text-[#3a2a00]">
           <li v-for="item in warnings" :key="item">{{ item }}</li>
         </ul>
       </div>

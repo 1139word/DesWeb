@@ -35,20 +35,20 @@ const steps = [
         <!-- ========== BAGIAN: Demo interaktif (gambar komik) ========== -->
         <div class="flex flex-col items-center gap-4">
           <DemoTranslate />
-          <div class="max-w-[440px]"><KomikCredit /></div>
+          <div class="max-w-110"><KomikCredit /></div>
         </div>
 
         <!-- ========== BAGIAN: Cara mencoba + tombol ========== -->
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-1.5">
-            <h2 class="mb-1.5 font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Cara mencoba</h2>
+            <h2 class="mb-1.5 font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Cara mencoba</h2>
             <ol class="flex flex-col gap-1.5">
               <li
                 v-for="(step, index) in steps"
                 :key="step.title"
                 class="flex items-start gap-3.5 p-3.5"
               >
-                <span class="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-primary font-heading text-sm font-bold text-white">
+                <span class="grid h-7.5 w-7.5 shrink-0 place-items-center rounded-full bg-primary font-heading text-sm font-bold text-white">
                   {{ index + 1 }}
                 </span>
                 <div>

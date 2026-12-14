@@ -64,7 +64,7 @@ onBeforeUnmount(() => clearTimeout(timer))
   <div
     tabindex="0"
     aria-label="Gambar komik demo. Arahkan kursor atau fokus untuk memunculkan tombol Translate."
-    class="relative w-full max-w-[440px] overflow-hidden rounded-xl border border-border bg-surface"
+    class="relative w-full max-w-110 overflow-hidden rounded-xl border border-border bg-surface"
     @mouseenter="onEnter"
     @mouseleave="onLeave"
     @focusin="onEnter"
@@ -82,7 +82,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         v-if="showButton"
         type="button"
         aria-label="Translate"
-        class="absolute left-2.5 top-2.5 z-[3] grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-fab font-jp text-[13px] font-bold text-white shadow-[0_4px_12px_rgba(10,60,110,0.35)] hover:bg-[#0f74cc]"
+        class="absolute left-2.5 top-2.5 z-3 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-fab font-jp text-[13px] font-bold text-white shadow-[0_4px_12px_rgba(10,60,110,0.35)] hover:bg-[#0f74cc]"
         @click="translate"
       >
         文A
@@ -91,7 +91,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 
     <!-- ========== BAGIAN: Lapisan loading "Menerjemahkan…" ========== -->
     <div v-if="phase === 'loading'" class="absolute inset-0 flex items-center justify-center bg-[rgba(20,22,28,0.55)]" role="status">
-      <div class="w-[260px] rounded-xl bg-white px-[22px] py-[18px] text-center">
+      <div class="w-65 rounded-xl bg-white px-5.5 py-4.5 text-center">
         <div class="mx-auto mb-2.5 h-8 w-8 animate-spin rounded-full border-4 border-border border-t-primary"></div>
         <b class="text-[15px]">Menerjemahkan…</b>
         <p class="mt-1 text-xs font-medium text-muted">Membaca teks, menerjemahkan, lalu menempel hasil</p>

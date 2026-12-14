@@ -35,19 +35,19 @@ const year = new Date().getFullYear()
     <div class="mx-auto max-w-6xl px-6">
       <div class="flex flex-wrap justify-between gap-10">
         <!-- ========== BAGIAN: Logo dan deskripsi produk ========== -->
-        <div class="flex max-w-[360px] flex-col gap-3">
+        <div class="flex max-w-90 flex-col gap-3">
           <div class="flex items-center gap-2.5 font-heading text-[17px] font-extrabold">
             <img :src="logo" alt="" width="34" height="34" class="block shrink-0">
             Image Translator
           </div>
-          <p class="text-sm leading-[22px] text-border">
+          <p class="text-sm leading-5.5 text-border">
             Browser extension untuk menerjemahkan teks pada gambar komik dan manga langsung di Google Chrome.
           </p>
         </div>
 
         <!-- ========== BAGIAN: Kolom link (Produk dan Informasi) ========== -->
         <div class="flex flex-wrap gap-14">
-          <div v-for="col in columns" :key="col.title" class="flex min-w-[140px] flex-col gap-3">
+          <div v-for="col in columns" :key="col.title" class="flex min-w-35 flex-col gap-3">
             <p class="mb-1 font-heading text-sm font-bold">{{ col.title }}</p>
             <router-link
               v-for="link in col.links"

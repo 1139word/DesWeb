@@ -17,7 +17,7 @@ defineProps({
     <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary font-heading text-[15px] font-bold text-white">
       {{ number }}
     </span>
-    <h3 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">{{ title }}</h3>
+    <h3 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">{{ title }}</h3>
     <p class="text-muted">{{ desc }}</p>
   </div>
 </template>

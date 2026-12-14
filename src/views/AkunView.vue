@@ -51,9 +51,9 @@ async function signOut() {
       <div class="grid gap-6 md:grid-cols-2">
         <!-- ========== BAGIAN: Saldo credit ========== -->
         <div class="flex flex-col gap-4 rounded-xl border border-border bg-white p-7">
-          <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Saldo credit</h2>
+          <h2 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Saldo credit</h2>
           <div class="flex items-baseline gap-2">
-            <span class="font-heading text-[40px] font-extrabold leading-[48px]">{{ user.credits }}</span>
+            <span class="font-heading text-[40px] font-extrabold leading-12">{{ user.credits }}</span>
             <span class="text-muted">credit</span>
           </div>
           <p class="text-sm text-muted">
@@ -69,7 +69,7 @@ async function signOut() {
 
         <!-- ========== BAGIAN: Riwayat pembelian ========== -->
         <div class="flex flex-col gap-3 rounded-xl border border-border bg-white p-7">
-          <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Riwayat pembelian</h2>
+          <h2 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Riwayat pembelian</h2>
           <ul>
             <li v-for="order in user.orders" :key="order.id" class="flex items-center justify-between gap-3 border-b border-[#ececef] py-2.5">
               <div>
@@ -87,7 +87,7 @@ async function signOut() {
 
         <!-- ========== BAGIAN: Profil ========== -->
         <div class="flex flex-col gap-3 rounded-xl border border-border bg-white p-7">
-          <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Profil</h2>
+          <h2 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Profil</h2>
           <dl>
             <div v-for="(row, index) in profile" :key="row.label" class="flex justify-between gap-3 py-2.5" :class="{ 'border-b border-[#ececef]': index < profile.length - 1 }">
               <dt class="text-muted">{{ row.label }}</dt>
@@ -98,7 +98,7 @@ async function signOut() {
 
         <!-- ========== BAGIAN: Ajakan memasang ========== -->
         <div class="flex flex-col gap-3 rounded-xl border border-border bg-white p-7">
-          <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Belum memasang extension?</h2>
+          <h2 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Belum memasang extension?</h2>
           <p class="text-muted">
             Pasang extension, lalu masuk di popup dengan akun Google yang sama supaya saldo credit Anda langsung terbaca.
           </p>

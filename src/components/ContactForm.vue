@@ -87,7 +87,7 @@ function inputClass(field) {
   <!-- novalidate: matikan validasi bawaan browser, karena kita memakai validasi sendiri.
        @submit.prevent: cegah halaman reload saat form dikirim. -->
   <form class="flex flex-col gap-5 rounded-xl border border-border bg-white p-6 md:p-8" novalidate @submit.prevent="submit">
-    <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Kirim pesan</h2>
+    <h2 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Kirim pesan</h2>
 
     <div>
       <label class="mb-2 block text-sm font-medium" for="kontak-name">Nama lengkap</label>
@@ -147,9 +147,9 @@ function inputClass(field) {
       <div class="grid h-14 w-14 place-items-center rounded-full bg-success text-white">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
       </div>
-      <h2 id="kontak-ok-title" class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Pesan terkirim</h2>
+      <h2 id="kontak-ok-title" class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Pesan terkirim</h2>
       <p class="text-muted">Terima kasih, {{ sentTo.firstName }}. Kami akan membalas ke {{ sentTo.email }}.</p>
-      <BaseButton class="mt-2 min-w-[140px]" @click="closeModal">Tutup</BaseButton>
+      <BaseButton class="mt-2 min-w-35" @click="closeModal">Tutup</BaseButton>
     </div>
   </BaseModal>
 </template>

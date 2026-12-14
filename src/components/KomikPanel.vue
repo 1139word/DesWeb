@@ -16,8 +16,8 @@ const alt = computed(() => (props.translated ? komik.altTerjemahan : komik.altAs
 </script>
 
 <template>
-  <!-- aspect-[570/852] menjaga rasio gambar sejak awal, jadi tata letak tidak "melompat" saat gambar dimuat -->
-  <div class="flex aspect-[570/852] w-full items-center justify-center overflow-hidden bg-white">
+  <!-- aspect-570/852 menjaga rasio gambar sejak awal, jadi tata letak tidak "melompat" saat gambar dimuat -->
+  <div class="flex aspect-570/852 w-full items-center justify-center overflow-hidden bg-white">
     <img :src="src" :alt="alt" width="570" height="852" class="block h-full w-full object-contain">
   </div>
 </template>

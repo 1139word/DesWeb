@@ -23,10 +23,10 @@ const benefits = ['Credit tidak kedaluwarsa', 'Berlaku untuk semua model']
     :class="best ? 'border-2 border-primary' : 'border border-border'"
   >
     <div class="flex items-center justify-between gap-2">
-      <h3 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">{{ credits }} credit</h3>
+      <h3 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">{{ credits }} credit</h3>
       <span v-if="best" class="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary-dark">Paling hemat</span>
     </div>
-    <span class="font-heading text-4xl font-extrabold leading-[44px]">{{ price }}</span>
+    <span class="font-heading text-4xl font-extrabold leading-11">{{ price }}</span>
     <p class="text-sm text-muted">{{ per }}</p>
     <CheckList :items="benefits" class="gap-4" />
   </div>

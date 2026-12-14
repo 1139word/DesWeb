@@ -45,8 +45,8 @@ onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <section class="flex min-h-[640px] items-center justify-center bg-surface px-4 py-16">
-    <div class="flex w-full max-w-[420px] flex-col items-center gap-[18px] rounded-xl border border-border bg-white p-8 text-center">
+  <section class="flex min-h-160 items-center justify-center bg-surface px-4 py-16">
+    <div class="flex w-full max-w-105 flex-col items-center gap-4.5 rounded-xl border border-border bg-white p-8 text-center">
       <!-- ========== BAGIAN: Tampilan awal (tombol Masuk dengan Google) ========== -->
       <!-- Tetap tampil di belakang modal saat memilih akun -->
       <template v-if="phase === 'idle' || phase === 'choose'">
@@ -81,17 +81,17 @@ onBeforeUnmount(() => clearTimeout(timer))
       </template>
 
       <!-- ========== BAGIAN: Loading ========== -->
-      <div v-else-if="phase === 'loading'" class="flex flex-col items-center gap-[18px]" role="status">
+      <div v-else-if="phase === 'loading'" class="flex flex-col items-center gap-4.5" role="status">
         <div class="h-7 w-7 animate-spin rounded-full border-4 border-border border-t-primary"></div>
         <b>Menghubungkan ke akun Google…</b>
       </div>
 
       <!-- ========== BAGIAN: Berhasil masuk ========== -->
-      <div v-else class="flex w-full flex-col items-center gap-[18px]" role="status">
+      <div v-else class="flex w-full flex-col items-center gap-4.5" role="status">
         <div class="grid h-14 w-14 place-items-center rounded-full bg-success text-white">
           <AppIcon :paths="icons.check" :size="28" />
         </div>
-        <h1 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Berhasil masuk</h1>
+        <h1 class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Berhasil masuk</h1>
         <p class="text-muted">Anda masuk sebagai {{ user?.email }}.</p>
         <BaseButton to="/" class="w-full">Lanjut ke Beranda</BaseButton>
         <router-link to="/akun" class="text-sm font-semibold text-primary hover:text-primary-dark hover:underline">Lihat akun saya</router-link>
@@ -105,7 +105,7 @@ onBeforeUnmount(() => clearTimeout(timer))
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">
         <span class="text-xs font-medium text-muted">Simulasi jendela Google</span>
-        <h2 id="pilih-akun-title" class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Pilih akun</h2>
+        <h2 id="pilih-akun-title" class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">Pilih akun</h2>
         <p class="text-sm text-muted">untuk melanjutkan ke Image Translator</p>
       </div>
       <button
@@ -113,7 +113,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         class="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-[#ececef] bg-white p-3 text-left hover:border-primary hover:bg-surface"
         @click="pickAccount"
       >
-        <span class="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-primary-soft font-heading text-sm font-bold text-primary-dark" aria-hidden="true">
+        <span class="grid h-8.5 w-8.5 shrink-0 place-items-center rounded-full bg-primary-soft font-heading text-sm font-bold text-primary-dark" aria-hidden="true">
           {{ demoAccount.name.charAt(0) }}
         </span>
         <span class="flex flex-col">

@@ -91,7 +91,7 @@ const features = [
         title="Pilih model AI sesuai kebutuhan"
         lead="Model dipilih di popup extension. Setiap gambar yang diterjemahkan memakai 1 credit."
       />
-      <div class="grid max-w-[860px] gap-6 md:grid-cols-2">
+      <div class="grid max-w-215 gap-6 md:grid-cols-2">
         <ModelCard v-for="model in models" :key="model.name" v-bind="model" />
       </div>
     </div>
@@ -106,7 +106,7 @@ const features = [
         :lead="`Akun baru langsung mendapat ${FREE_CREDITS} credit. Butuh lebih? Beli paket credit sekali bayar lewat QRIS, tanpa langganan.`"
         center
       />
-      <div class="mx-auto grid max-w-[960px] gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mx-auto grid max-w-240 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <CreditPackCard v-for="pack in creditPacks" :key="pack.credits" v-bind="pack" />
       </div>
       <p class="mt-6 text-center text-xs font-medium text-muted">

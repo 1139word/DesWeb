@@ -53,7 +53,7 @@ function isActive(path) {
   <header class="relative z-10 border-b border-border bg-white">
     <!-- ========== BAGIAN: Baris header (logo, menu desktop, tombol) ========== -->
     <!-- relative: jadi titik acuan posisi dropdown AccountMenu -->
-    <div class="relative mx-auto flex h-16 max-w-6xl items-center gap-3 px-6 md:h-[72px] md:gap-7">
+    <div class="relative mx-auto flex h-16 max-w-6xl items-center gap-3 px-6 md:h-18 md:gap-7">
       <!-- Logo + nama produk. mr-auto mendorong elemen lain ke kanan. -->
       <router-link to="/" class="mr-auto flex items-center gap-2.5 font-heading text-[15px] font-extrabold md:text-[17px]">
         <img :src="logo" alt="" width="34" height="34" class="block shrink-0">

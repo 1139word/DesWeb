@@ -23,7 +23,7 @@ defineProps({
     <div class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
       <AppIcon :paths="icon" />
     </div>
-    <component :is="tag" class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">{{ title }}</component>
+    <component :is="tag" class="font-heading text-lg font-bold leading-6.5 md:text-xl md:leading-7">{{ title }}</component>
     <p class="grow text-muted">{{ desc }}</p>
   </div>
 </template>
