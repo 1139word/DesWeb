@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: StepItem
+  Fungsi : satu langkah bernomor (lingkaran angka, judul, dan deskripsi).
+  Dipakai: Beranda (Cara kerja) dan Pasang (Langkah pemasangan).
+-->
 <script setup>
 defineProps({
   number: { type: Number, required: true },

@@ -1,7 +1,10 @@
+/*
+  FILE   : composables/useAuth.js
+  Fungsi : menyimpan status login simulasi (akun, saldo) yang dipakai bersama seluruh website.
+  Dipakai: AppHeader, AccountMenu, MasukView, AkunView, dan penjaga di router.
+*/
 import { ref, computed, watch, readonly } from 'vue'
 
-// Composable = fungsi yang membungkus state + logika agar bisa dipakai di banyak komponen.
-//
 // KUNCINYA: `user` dibuat DI LUAR fungsi useAuth(). Artinya hanya ada SATU `user` untuk seluruh
 // aplikasi. Header, halaman Masuk, dan halaman Akun yang memanggil useAuth() semuanya melihat
 // data yang sama. Begitu satu tempat login/logout, tempat lain ikut berubah. (Pengganti sederhana Pinia.)

@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: ContactForm
+  Fungsi : form kontak dengan validasi; kalau benar, muncul modal "Pesan terkirim" (tanpa backend).
+  Dipakai: halaman Kontak.
+-->
 <script setup>
 import { ref, reactive, computed, nextTick } from 'vue'
 import AppIcon from './AppIcon.vue'
@@ -5,18 +10,17 @@ import BaseButton from './BaseButton.vue'
 import BaseModal from './BaseModal.vue'
 import { icons } from '@/data/icons'
 
-// reactive({...}): seperti ref, tetapi untuk objek. Isinya diakses langsung (form.name), tanpa .value.
 const form = reactive({ name: '', email: '', message: '' })
 
 // tried   = pengguna sudah pernah menekan "Kirim pesan"
 // touched = kolom yang sedang diperbaiki sejak percobaan terakhir (errornya disembunyikan dulu)
 const tried = ref(false)
 const touched = reactive({ name: false, email: false, message: false })
-const sent = ref(false)
+const sent = ref(false) // true = modal "Pesan terkirim" sedang tampil
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-// Aturan validasi: computed menghasilkan pesan error, atau '' jika kolom sudah benar.
+// Aturan validasi: menghasilkan pesan error, atau '' jika kolom sudah benar.
 const errors = computed(() => ({
   name: form.name.trim() === '' ? 'Nama wajib diisi.' : '',
   email:
@@ -79,6 +83,7 @@ function inputClass(field) {
 </script>
 
 <template>
+  <!-- ========== BAGIAN: Form kontak ========== -->
   <!-- novalidate: matikan validasi bawaan browser, karena kita memakai validasi sendiri.
        @submit.prevent: cegah halaman reload saat form dikirim. -->
   <form class="flex flex-col gap-5 rounded-xl border border-border bg-white p-6 md:p-8" novalidate @submit.prevent="submit">
@@ -86,7 +91,6 @@ function inputClass(field) {
 
     <div>
       <label class="mb-2 block text-sm font-medium" for="kontak-name">Nama lengkap</label>
-      <!-- v-model: menghubungkan isi input dengan form.name dua arah -->
       <input
         id="kontak-name"
         v-model="form.name"
@@ -137,6 +141,7 @@ function inputClass(field) {
     </BaseButton>
   </form>
 
+  <!-- ========== BAGIAN: Modal "Pesan terkirim" ========== -->
   <BaseModal :open="sent" labelledby="kontak-ok-title" @close="closeModal">
     <div class="flex flex-col items-center gap-3 text-center">
       <div class="grid h-14 w-14 place-items-center rounded-full bg-success text-white">

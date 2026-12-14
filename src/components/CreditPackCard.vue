@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: CreditPackCard
+  Fungsi : kartu satu paket credit (jumlah credit, harga, harga per gambar, dan keuntungan).
+  Dipakai: halaman Fitur, bagian Paket credit.
+-->
 <script setup>
 import CheckList from './CheckList.vue'
 

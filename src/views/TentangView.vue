@@ -1,9 +1,15 @@
+<!--
+  HALAMAN: TentangView
+  Fungsi : latar belakang pembuatan produk, tujuan website, dan teknologi yang dipakai.
+  Alamat : /tentang (menu Tentang)
+-->
 <script setup>
 import SectionHeading from '@/components/SectionHeading.vue'
 import FeatureCard from '@/components/FeatureCard.vue'
 import CheckList from '@/components/CheckList.vue'
 import { icons } from '@/data/icons'
 
+// Isi kotak "Tujuan website"
 const goals = [
   'Memperkenalkan produk dan masalah yang diselesaikannya',
   'Menjelaskan fitur, manfaat, dan alur kerjanya',
@@ -37,6 +43,7 @@ const technologies = [
 </script>
 
 <template>
+  <!-- ========== BAGIAN: Latar belakang + Tujuan website ========== -->
   <section class="py-16 md:py-24">
     <div class="mx-auto grid max-w-6xl items-start gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
       <div class="flex flex-col gap-5">
@@ -62,6 +69,7 @@ const technologies = [
     </div>
   </section>
 
+  <!-- ========== BAGIAN: Teknologi ========== -->
   <section class="bg-surface py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading eyebrow="Teknologi" title="Apa saja yang bekerja di baliknya" />

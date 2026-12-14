@@ -1,3 +1,8 @@
+<!--
+  HALAMAN: NotFoundView
+  Fungsi : halaman 404 untuk alamat yang tidak dikenal.
+  Alamat : semua alamat yang tidak cocok dengan rute lain
+-->
 <template>
   <section class="mx-auto flex max-w-6xl flex-col items-center px-6 py-24 text-center">
     <p class="font-heading text-6xl font-extrabold text-primary">404</p>

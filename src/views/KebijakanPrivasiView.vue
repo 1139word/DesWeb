@@ -1,8 +1,14 @@
+<!--
+  HALAMAN: KebijakanPrivasiView
+  Fungsi : menjelaskan data apa yang disimpan extension dan bagaimana data itu dipakai.
+  Alamat : /kebijakan-privasi (link di footer, halaman Pasang, dan halaman Masuk)
+-->
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
 import CheckList from '@/components/CheckList.vue'
 import { icons } from '@/data/icons'
 
+// Isi kotak "Ringkasnya" dan kotak "Peringatan"
 const summary = [
   'Kami hanya menyimpan data akun Google dasar dan saldo credit.',
   'Gambar yang diterjemahkan tidak disimpan.',
@@ -24,17 +30,20 @@ const pClass = 'leading-[26px]'
   <section class="pb-16 pt-16 md:pb-24">
     <!-- Lebar dibatasi 820px agar baris teks panjang tetap nyaman dibaca -->
     <div class="mx-auto max-w-[820px] px-6">
+      <!-- ========== BAGIAN: Judul halaman ========== -->
       <div class="mb-6 flex flex-col gap-3">
         <p class="mb-2 text-sm font-semibold text-primary-dark">Informasi</p>
         <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-[48px]">Kebijakan Privasi</h1>
         <p class="text-muted">Berlaku sejak 24 November 2026.</p>
       </div>
 
+      <!-- ========== BAGIAN: Ringkasnya ========== -->
       <div class="flex flex-col gap-2.5 rounded-xl bg-surface p-6">
         <b class="text-sm font-medium">Ringkasnya</b>
         <CheckList :items="summary" class="gap-2.5" />
       </div>
 
+      <!-- ========== BAGIAN: Pasal 1–7 ========== -->
       <article>
         <h2 :class="h2Class">1. Data dari akun Google</h2>
         <p :class="pClass">
@@ -87,7 +96,7 @@ const pClass = 'leading-[26px]'
         </p>
       </article>
 
-      <!-- Kotak peringatan berwarna kuning -->
+      <!-- ========== BAGIAN: Peringatan (kotak kuning) ========== -->
       <div class="mt-10 flex flex-col gap-3 rounded-xl border border-[#f5b301] bg-[#fff9e6] p-6">
         <h2 class="flex items-center gap-2.5 font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">
           <span class="text-[#8a6300]"><AppIcon :paths="icons.warning" /></span>Peringatan

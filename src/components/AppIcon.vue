@@ -1,5 +1,9 @@
+<!--
+  KOMPONEN: AppIcon
+  Fungsi : menggambar satu ikon garis (SVG) dari daftar path di src/data/icons.js.
+  Dipakai: banyak komponen dan halaman (kartu fitur, daftar centang, menu akun, form, dll.).
+-->
 <script setup>
-// defineProps = cara <script setup> menerima data dari komponen induk.
 defineProps({
   paths: { type: Array, required: true }, // isi dari src/data/icons.js
   size: { type: Number, default: 22 }

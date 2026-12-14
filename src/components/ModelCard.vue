@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: ModelCard
+  Fungsi : kartu satu model AI terjemahan (penyedia, biaya credit, nama, dan deskripsi).
+  Dipakai: halaman Fitur, bagian Model terjemahan.
+-->
 <script setup>
 defineProps({
   name: { type: String, required: true },

@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: BaseModal
+  Fungsi : jendela pop-up di tengah layar dengan latar gelap; isinya diisi lewat slot.
+  Dipakai: ContactForm (modal "Pesan terkirim") dan halaman Masuk.
+-->
 <script setup>
 import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
 
@@ -7,7 +12,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['close'])
 
-// Template ref: variabel ini akan berisi elemen <div> dialog setelah dirender.
+// Elemen dialog, dipakai untuk memindahkan fokus ke dalam modal.
 const dialog = ref(null)
 
 watch(

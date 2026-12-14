@@ -1,3 +1,8 @@
+/*
+  FILE   : data/komik.js
+  Fungsi : alamat gambar komik (asli dan terjemahan) beserta teks alternatifnya.
+  Dipakai: KomikPanel dan DemoTranslate.
+*/
 // Alamat dan teks alternatif gambar komik, dipakai bersama oleh KomikPanel dan DemoTranslate.
 // Gambar ada di public/komik/ (tidak ikut di-push ke GitHub karena berhak cipta).
 // File di folder public tidak diproses webpack, jadi dirujuk lewat BASE_URL.

@@ -1,9 +1,15 @@
+<!--
+  HALAMAN: DemoView
+  Fungsi : halaman demo interaktif; pengunjung mencoba alur Translate tanpa memasang extension.
+  Alamat : /demo (menu Demo)
+-->
 <script setup>
 import SectionHeading from '@/components/SectionHeading.vue'
 import DemoTranslate from '@/components/DemoTranslate.vue'
 import KomikCredit from '@/components/KomikCredit.vue'
 import BaseButton from '@/components/BaseButton.vue'
 
+// Langkah di kolom "Cara mencoba"
 const steps = [
   { title: 'Arahkan kursor ke gambar', desc: 'Tombol 文A muncul di pojok kiri atas gambar.' },
   { title: 'Tekan tombol 文A', desc: 'Penerjemahan dimulai hanya setelah tombol dipilih.' },
@@ -26,11 +32,13 @@ const steps = [
       />
 
       <div class="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <!-- ========== BAGIAN: Demo interaktif (gambar komik) ========== -->
         <div class="flex flex-col items-center gap-4">
           <DemoTranslate />
           <div class="max-w-[440px]"><KomikCredit /></div>
         </div>
 
+        <!-- ========== BAGIAN: Cara mencoba + tombol ========== -->
         <div class="flex flex-col gap-6">
           <div class="flex flex-col gap-1.5">
             <h2 class="mb-1.5 font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Cara mencoba</h2>

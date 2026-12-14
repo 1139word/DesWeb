@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: FeatureCard
+  Fungsi : kartu berisi ikon, judul, dan deskripsi singkat.
+  Dipakai: Beranda (Masalah yang diselesaikan & Fitur unggulan), Fitur, Tentang.
+-->
 <script setup>
 import AppIcon from './AppIcon.vue'
 

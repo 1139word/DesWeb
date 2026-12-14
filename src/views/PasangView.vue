@@ -1,3 +1,8 @@
+<!--
+  HALAMAN: PasangView
+  Fungsi : tombol ke Chrome Web Store, kebutuhan sistem, dan langkah pemasangan extension.
+  Alamat : /pasang (tombol "Pasang extension" di header)
+-->
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
 import BaseButton from '@/components/BaseButton.vue'
@@ -31,6 +36,7 @@ const steps = [
 <template>
   <section class="pb-16 pt-16 md:pb-24">
     <div class="mx-auto grid max-w-6xl items-start gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <!-- ========== BAGIAN: Judul + tombol Pasang di Chrome ========== -->
       <div class="flex flex-col items-start gap-5">
         <p class="text-sm font-semibold text-primary-dark">Pasang extension</p>
         <h1 class="font-heading text-2xl font-bold leading-8 md:text-[40px] md:leading-[48px]">Pasang Image Translator di Google Chrome</h1>
@@ -62,6 +68,7 @@ const steps = [
         </p>
       </div>
 
+      <!-- ========== BAGIAN: Yang dibutuhkan ========== -->
       <div class="flex flex-col gap-4 rounded-xl bg-surface p-8">
         <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Yang dibutuhkan</h2>
         <CheckList :items="requirements" />
@@ -73,6 +80,7 @@ const steps = [
     </div>
   </section>
 
+  <!-- ========== BAGIAN: Langkah pemasangan ========== -->
   <section class="bg-surface py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading eyebrow="Langkah pemasangan" title="Empat langkah, sekitar satu menit" />

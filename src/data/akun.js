@@ -1,3 +1,8 @@
+/*
+  FILE   : data/akun.js
+  Fungsi : akun Google tiruan (nama, saldo, riwayat pesanan) untuk simulasi login.
+  Dipakai: MasukView (lalu disimpan lewat useAuth dan tampil di AkunView).
+*/
 // Akun Google TIRUAN untuk simulasi login. Website ini tidak terhubung ke Google atau backend apa pun.
 export const demoAccount = {
   name: 'Rina Amelia',

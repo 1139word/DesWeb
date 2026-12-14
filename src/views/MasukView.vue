@@ -1,3 +1,8 @@
+<!--
+  HALAMAN: MasukView
+  Fungsi : simulasi masuk dengan akun Google (tanpa Google sungguhan) memakai akun demo.
+  Alamat : /masuk (link Masuk di header)
+-->
 <script setup>
 import { ref, onBeforeUnmount } from 'vue'
 import logo from '@/assets/logo.png'
@@ -14,7 +19,7 @@ const { user, login } = useAuth()
 // Alur halaman: 'idle' (tombol Google) → 'choose' (modal pilih akun) → 'loading' → 'done'
 const phase = ref('idle')
 const failed = ref(false) // true setelah pengguna menekan Batal
-let timer = null
+let timer = null // id setTimeout, disimpan agar bisa dibatalkan
 
 function openChooser() {
   phase.value = 'choose'
@@ -35,13 +40,15 @@ function pickAccount() {
   }, 1200)
 }
 
+// Kalau pengguna pindah halaman saat loading, batalkan timer.
 onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
   <section class="flex min-h-[640px] items-center justify-center bg-surface px-4 py-16">
     <div class="flex w-full max-w-[420px] flex-col items-center gap-[18px] rounded-xl border border-border bg-white p-8 text-center">
-      <!-- Tampilan awal: tombol masuk (tetap tampil di belakang modal saat memilih akun) -->
+      <!-- ========== BAGIAN: Tampilan awal (tombol Masuk dengan Google) ========== -->
+      <!-- Tetap tampil di belakang modal saat memilih akun -->
       <template v-if="phase === 'idle' || phase === 'choose'">
         <img :src="logo" alt="" width="56" height="56" class="block">
         <div class="flex flex-col gap-1.5">
@@ -73,13 +80,13 @@ onBeforeUnmount(() => clearTimeout(timer))
         </p>
       </template>
 
-      <!-- Loading -->
+      <!-- ========== BAGIAN: Loading ========== -->
       <div v-else-if="phase === 'loading'" class="flex flex-col items-center gap-[18px]" role="status">
         <div class="h-7 w-7 animate-spin rounded-full border-4 border-border border-t-primary"></div>
         <b>Menghubungkan ke akun Google…</b>
       </div>
 
-      <!-- Berhasil -->
+      <!-- ========== BAGIAN: Berhasil masuk ========== -->
       <div v-else class="flex w-full flex-col items-center gap-[18px]" role="status">
         <div class="grid h-14 w-14 place-items-center rounded-full bg-success text-white">
           <AppIcon :paths="icons.check" :size="28" />
@@ -92,7 +99,8 @@ onBeforeUnmount(() => clearTimeout(timer))
     </div>
   </section>
 
-  <!-- Modal pilih akun: menutup modal (Esc / klik latar) dianggap sama dengan Batal -->
+  <!-- ========== BAGIAN: Modal pilih akun ========== -->
+  <!-- Menutup modal (Esc / klik latar) dianggap sama dengan Batal -->
   <BaseModal :open="phase === 'choose'" labelledby="pilih-akun-title" @close="cancel">
     <div class="flex flex-col gap-4">
       <div class="flex flex-col gap-1">

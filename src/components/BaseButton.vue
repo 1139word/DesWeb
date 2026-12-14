@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: BaseButton
+  Fungsi : tombol bergaya seragam; menjadi link ke halaman lain kalau prop "to" diisi.
+  Dipakai: Beranda, Demo, Pasang, Masuk, Akun, dan ContactForm.
+-->
 <script setup>
 import { computed } from 'vue'
 
@@ -15,7 +20,6 @@ const variants = {
   outline: 'border-white bg-transparent text-white hover:bg-white/10' // garis putih di atas latar biru
 }
 
-// computed: nilai turunan yang otomatis dihitung ulang kalau props.variant berubah.
 const classes = computed(() => [
   'inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-5 py-3 text-sm font-semibold',
   variants[props.variant]

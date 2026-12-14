@@ -1,3 +1,8 @@
+/*
+  FILE   : router/index.js
+  Fungsi : daftar alamat halaman (rute) dan penjaga halaman Akun.
+  Dipakai: main.js (app.use(router)), lalu <router-view> di App.vue menampilkan halamannya.
+*/
 import { createRouter, createWebHistory } from 'vue-router'
 import BerandaView from '../views/BerandaView.vue'
 import FiturView from '../views/FiturView.vue'
@@ -27,7 +32,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHistory(process.env.BASE_URL), // alamat rapi tanpa tanda # (misalnya /fitur)
   routes,
   // Saat pindah halaman, gulir kembali ke atas.
   scrollBehavior() {

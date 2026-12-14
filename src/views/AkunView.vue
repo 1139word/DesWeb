@@ -1,3 +1,8 @@
+<!--
+  HALAMAN: AkunView
+  Fungsi : menampilkan saldo credit, riwayat pembelian, dan profil akun yang sedang masuk.
+  Alamat : /akun (hanya bisa dibuka setelah masuk)
+-->
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
@@ -12,7 +17,7 @@ const { user, logout } = useAuth()
 const router = useRouter()
 
 const initial = computed(() => user.value.name.charAt(0).toUpperCase())
-const cheapestPack = creditPacks[0]
+const cheapestPack = creditPacks[0] // paket termurah, untuk kalimat "Beli paket mulai ..."
 
 const profile = computed(() => [
   { label: 'Email', value: user.value.email },
@@ -31,6 +36,7 @@ async function signOut() {
 <template>
   <section class="bg-surface pb-16 pt-14 md:pb-24">
     <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6">
+      <!-- ========== BAGIAN: Judul akun (huruf awal, email, tombol Keluar) ========== -->
       <div class="flex flex-wrap items-center gap-4">
         <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary-soft font-heading text-[22px] font-bold text-primary-dark" aria-hidden="true">
           {{ initial }}
@@ -43,7 +49,7 @@ async function signOut() {
       </div>
 
       <div class="grid gap-6 md:grid-cols-2">
-        <!-- Saldo -->
+        <!-- ========== BAGIAN: Saldo credit ========== -->
         <div class="flex flex-col gap-4 rounded-xl border border-border bg-white p-7">
           <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Saldo credit</h2>
           <div class="flex items-baseline gap-2">
@@ -61,7 +67,7 @@ async function signOut() {
           <router-link to="/fitur" class="text-sm font-semibold text-primary hover:text-primary-dark hover:underline">Lihat paket credit</router-link>
         </div>
 
-        <!-- Riwayat pembelian -->
+        <!-- ========== BAGIAN: Riwayat pembelian ========== -->
         <div class="flex flex-col gap-3 rounded-xl border border-border bg-white p-7">
           <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Riwayat pembelian</h2>
           <ul>
@@ -79,7 +85,7 @@ async function signOut() {
           <p class="text-xs font-medium text-muted">Credit awal {{ FREE_CREDITS }} diberikan saat akun dibuat pada {{ user.joinedAt }}.</p>
         </div>
 
-        <!-- Profil -->
+        <!-- ========== BAGIAN: Profil ========== -->
         <div class="flex flex-col gap-3 rounded-xl border border-border bg-white p-7">
           <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Profil</h2>
           <dl>
@@ -90,7 +96,7 @@ async function signOut() {
           </dl>
         </div>
 
-        <!-- Ajakan pasang -->
+        <!-- ========== BAGIAN: Ajakan memasang ========== -->
         <div class="flex flex-col gap-3 rounded-xl border border-border bg-white p-7">
           <h2 class="font-heading text-lg font-bold leading-[26px] md:text-xl md:leading-7">Belum memasang extension?</h2>
           <p class="text-muted">

@@ -1,21 +1,23 @@
+<!--
+  KOMPONEN: DemoTranslate
+  Fungsi : simulasi extension; klik tombol 文A di atas komik, gambar berganti ke versi terjemahan.
+  Dipakai: halaman Demo.
+-->
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import KomikPanel from './KomikPanel.vue'
 import { komik } from '@/data/komik'
 
-// ---- State (ref) ----
 const hovering = ref(false) // kursor sedang di atas gambar?
 const phase = ref('idle') // 'idle' | 'loading' | 'done'
 const showOriginal = ref(false) // saat done: sedang menampilkan versi asli?
 let timer = null // id setTimeout, disimpan agar bisa dibatalkan
 
-// ---- Nilai turunan (computed) ----
 // Tombol 文A hanya muncul saat kursor di atas gambar DAN belum diterjemahkan.
 const showButton = computed(() => hovering.value && phase.value === 'idle')
 const showTranslated = computed(() => phase.value === 'done' && !showOriginal.value)
 const toggleLabel = computed(() => (showOriginal.value ? 'Tampilkan terjemahan' : 'Tampilkan asli'))
 
-// ---- Event handler ----
 function onEnter() {
   hovering.value = true
 }
@@ -48,7 +50,6 @@ function reset() {
   showOriginal.value = false
 }
 
-// ---- Lifecycle ----
 // Muat gambar terjemahan lebih awal agar tidak berkedip saat ditukar.
 onMounted(() => {
   const img = new Image()
@@ -59,6 +60,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
+  <!-- ========== BAGIAN: Area demo (gambar komik + tombol 文A) ========== -->
   <div
     tabindex="0"
     aria-label="Gambar komik demo. Arahkan kursor atau fokus untuk memunculkan tombol Translate."
@@ -70,7 +72,6 @@ onBeforeUnmount(() => clearTimeout(timer))
   >
     <KomikPanel :translated="showTranslated" />
 
-    <!-- <Transition> memberi efek muncul/hilang perlahan saat v-if berubah -->
     <Transition
       enter-active-class="transition-opacity duration-150"
       enter-from-class="opacity-0"
@@ -88,7 +89,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       </button>
     </Transition>
 
-    <!-- Lapisan loading -->
+    <!-- ========== BAGIAN: Lapisan loading "Menerjemahkan…" ========== -->
     <div v-if="phase === 'loading'" class="absolute inset-0 flex items-center justify-center bg-[rgba(20,22,28,0.55)]" role="status">
       <div class="w-[260px] rounded-xl bg-white px-[22px] py-[18px] text-center">
         <div class="mx-auto mb-2.5 h-8 w-8 animate-spin rounded-full border-4 border-border border-t-primary"></div>
@@ -97,7 +98,7 @@ onBeforeUnmount(() => clearTimeout(timer))
       </div>
     </div>
 
-    <!-- Toolbar setelah selesai -->
+    <!-- ========== BAGIAN: Toolbar setelah selesai (tukar asli/terjemahan, ulangi) ========== -->
     <div v-if="phase === 'done'" class="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 gap-1 whitespace-nowrap rounded-full bg-ink px-2 py-1.5 text-white">
       <button type="button" class="cursor-pointer rounded-full px-3 py-1.5 text-[13px] font-medium" @click="toggleOriginal">
         {{ toggleLabel }}

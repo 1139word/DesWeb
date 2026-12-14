@@ -1,4 +1,8 @@
-// Data produk yang bisa dipakai di beberapa halaman (Fitur, dan nanti Akun).
+/*
+  FILE   : data/produk.js
+  Fungsi : data produk bersama: model AI, paket credit, dan jumlah credit gratis.
+  Dipakai: FiturView, AkunView, PasangView, dan MasukView.
+*/
 
 // Model AI yang bisa dipilih di popup extension
 export const models = [

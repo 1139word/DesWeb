@@ -1,3 +1,8 @@
+<!--
+  HALAMAN: FiturView
+  Fungsi : daftar fitur lengkap, model AI yang tersedia, dan paket credit.
+  Alamat : /fitur (menu Fitur)
+-->
 <script setup>
 import SectionHeading from '@/components/SectionHeading.vue'
 import FeatureCard from '@/components/FeatureCard.vue'
@@ -56,7 +61,7 @@ const features = [
 </script>
 
 <template>
-  <!-- 1. DAFTAR FITUR -->
+  <!-- ========== BAGIAN: Daftar fitur ========== -->
   <section class="py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading
@@ -78,7 +83,7 @@ const features = [
     </div>
   </section>
 
-  <!-- 2. MODEL AI -->
+  <!-- ========== BAGIAN: Model terjemahan ========== -->
   <section class="bg-surface py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading
@@ -87,13 +92,12 @@ const features = [
         lead="Model dipilih di popup extension. Setiap gambar yang diterjemahkan memakai 1 credit."
       />
       <div class="grid max-w-[860px] gap-6 md:grid-cols-2">
-        <!-- v-bind="model" = kirim semua properti objek sebagai props sekaligus (name, provider, cost, desc) -->
         <ModelCard v-for="model in models" :key="model.name" v-bind="model" />
       </div>
     </div>
   </section>
 
-  <!-- 3. PAKET CREDIT -->
+  <!-- ========== BAGIAN: Paket credit ========== -->
   <section class="py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading

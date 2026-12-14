@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: AccountMenu
+  Fungsi : tombol akun di header yang membuka menu berisi email, saldo credit, Akun saya, dan Keluar.
+  Dipakai: AppHeader, hanya saat pengguna sudah masuk.
+-->
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -49,6 +54,7 @@ watch(
   <!-- Pembungkus sengaja TIDAK relative, supaya dropdown diposisikan terhadap wadah header
        (bisa melebar penuh di mobile). -->
   <div ref="root" @keydown.esc="open = false">
+    <!-- ========== BAGIAN: Tombol akun (huruf awal + email) ========== -->
     <button
       type="button"
       class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border border-border bg-white py-1 pl-1 pr-2.5 text-sm font-medium hover:border-primary"
@@ -64,6 +70,7 @@ watch(
       <AppIcon :paths="icons.chevronDown" :size="16" />
     </button>
 
+    <!-- ========== BAGIAN: Dropdown menu akun ========== -->
     <div
       v-if="open"
       role="menu"

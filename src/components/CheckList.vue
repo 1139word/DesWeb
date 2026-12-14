@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: CheckList
+  Fungsi : daftar poin dengan ikon centang di depan setiap baris.
+  Dipakai: CreditPackCard, Pasang, Tentang, Kontak, dan Kebijakan Privasi.
+-->
 <script setup>
 import AppIcon from './AppIcon.vue'
 import { icons } from '@/data/icons'

@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: KomikPanel
+  Fungsi : menampilkan gambar komik versi asli atau versi terjemahan.
+  Dipakai: Beranda (Hero dan Sebelum dan sesudah) dan DemoTranslate.
+-->
 <script setup>
 import { computed } from 'vue'
 import { komik } from '@/data/komik'

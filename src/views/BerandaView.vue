@@ -1,3 +1,8 @@
+<!--
+  HALAMAN: BerandaView
+  Fungsi : halaman utama yang memperkenalkan extension, dari masalah sampai ajakan memasang.
+  Alamat : / (menu Beranda)
+-->
 <script setup>
 import AppIcon from '@/components/AppIcon.vue'
 import BaseButton from '@/components/BaseButton.vue'
@@ -27,6 +32,7 @@ const problems = [
   }
 ]
 
+// Empat langkah di bagian Cara kerja
 const steps = [
   { title: 'Arahkan kursor', desc: 'Tombol Translate muncul di pojok gambar komik yang sedang Anda baca.' },
   {
@@ -61,6 +67,7 @@ const features = [
   }
 ]
 
+// Tiga langkah singkat di kotak biru bagian Ajakan memasang
 const installSteps = [
   { title: 'Tambahkan ke Chrome', desc: 'Buka halaman extension di Chrome Web Store, lalu pilih Tambahkan ke Chrome.' },
   { title: 'Sematkan dan masuk', desc: 'Sematkan ikon extension di toolbar, lalu masuk dengan akun Google dari popup.' },
@@ -69,7 +76,8 @@ const installSteps = [
 </script>
 
 <template>
-  <!-- 1. HERO: dua kolom di desktop (lg), bertumpuk di tablet/mobile -->
+  <!-- ========== BAGIAN: Hero (judul utama + gambar komik) ========== -->
+  <!-- Dua kolom di desktop (lg), bertumpuk di tablet/mobile -->
   <section class="pb-16 pt-12 md:pb-24 md:pt-[72px]">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
       <div class="flex flex-col items-start gap-6">
@@ -107,7 +115,7 @@ const installSteps = [
     </div>
   </section>
 
-  <!-- 2. MASALAH -->
+  <!-- ========== BAGIAN: Masalah yang diselesaikan ========== -->
   <section class="bg-surface py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading
@@ -121,7 +129,7 @@ const installSteps = [
     </div>
   </section>
 
-  <!-- 3. CARA KERJA -->
+  <!-- ========== BAGIAN: Cara kerja ========== -->
   <section class="py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading eyebrow="Cara kerja" title="Empat langkah, semuanya di halaman yang sama" center />
@@ -132,7 +140,7 @@ const installSteps = [
     </div>
   </section>
 
-  <!-- 4. FITUR UNGGULAN -->
+  <!-- ========== BAGIAN: Fitur unggulan ========== -->
   <section class="bg-surface py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading eyebrow="Fitur unggulan" title="Dibuat khusus untuk membaca komik">
@@ -146,7 +154,7 @@ const installSteps = [
     </div>
   </section>
 
-  <!-- 5. SEBELUM & SESUDAH -->
+  <!-- ========== BAGIAN: Sebelum dan sesudah ========== -->
   <section class="py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <SectionHeading eyebrow="Contoh hasil" title="Sebelum dan sesudah diterjemahkan">
@@ -174,7 +182,7 @@ const installSteps = [
     </div>
   </section>
 
-  <!-- 6. AJAKAN PASANG (CTA) -->
+  <!-- ========== BAGIAN: Ajakan memasang (CTA) ========== -->
   <section class="pb-16 md:pb-24">
     <div class="mx-auto max-w-6xl px-6">
       <div class="flex flex-wrap items-stretch gap-10 rounded-xl bg-primary px-6 py-8 text-white md:p-14">

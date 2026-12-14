@@ -1,3 +1,8 @@
+/*
+  FILE   : data/icons.js
+  Fungsi : kumpulan ikon garis yang digambar oleh komponen AppIcon.
+  Dipakai: hampir semua komponen dan halaman yang menampilkan ikon.
+*/
 // Kumpulan ikon SVG dari rancangan, disimpan sebagai daftar atribut "d" milik <path>.
 // Dengan begini ikon bisa dimasukkan ke array data (v-for) dan digambar oleh komponen AppIcon.
 export const icons = {

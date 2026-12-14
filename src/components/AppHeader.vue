@@ -1,3 +1,8 @@
+<!--
+  KOMPONEN: AppHeader
+  Fungsi : kepala website berisi logo, menu, link Masuk atau menu akun, tombol Pasang, dan menu mobile.
+  Dipakai: App.vue, tampil di paling atas semua halaman.
+-->
 <script setup>
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
@@ -24,7 +29,7 @@ const links = [
   { to: '/kontak', label: 'Kontak' }
 ]
 
-// ref(false) = state reaktif: menu hamburger tertutup di awal.
+// Menu hamburger tertutup di awal.
 const menuOpen = ref(false)
 
 // useRoute() memberi info rute yang sedang aktif (misalnya route.path === '/demo').
@@ -38,6 +43,7 @@ watch(
   }
 )
 
+// Dipakai untuk menandai link halaman yang sedang dibuka
 function isActive(path) {
   return route.path === path
 }
@@ -45,6 +51,7 @@ function isActive(path) {
 
 <template>
   <header class="relative z-10 border-b border-border bg-white">
+    <!-- ========== BAGIAN: Baris header (logo, menu desktop, tombol) ========== -->
     <!-- relative: jadi titik acuan posisi dropdown AccountMenu -->
     <div class="relative mx-auto flex h-16 max-w-6xl items-center gap-3 px-6 md:h-[72px] md:gap-7">
       <!-- Logo + nama produk. mr-auto mendorong elemen lain ke kanan. -->
@@ -93,6 +100,7 @@ function isActive(path) {
       </div>
     </div>
 
+    <!-- ========== BAGIAN: Menu mobile ========== -->
     <!-- Menu mobile: dirender hanya saat menuOpen bernilai true -->
     <nav
       v-if="menuOpen"

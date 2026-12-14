@@ -1,3 +1,8 @@
+/*
+  FILE   : main.css
+  Fungsi : memuat Tailwind dan mendaftarkan warna serta font dari rancangan.
+  Dipakai: diimpor sekali di main.js, berlaku untuk seluruh website.
+*/
 @import "tailwindcss";
 
 /*
